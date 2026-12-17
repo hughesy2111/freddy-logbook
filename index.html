@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freddy Logbook</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Logbook">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div><h1 id="title"></h1><p id="passage"></p></div>
+  <button type="button" id="sync"></button>
+</header>
+
+<main>
+  <div id="form-screen" hidden>
+    <div id="draft-bar" hidden><p id="draft-text"></p><button type="button" id="draft-clear" class="quiet">Start again</button></div>
+    <form id="entry" novalidate autocomplete="off"></form>
+  </div>
+
+  <div id="log-screen" hidden>
+    <p id="log-empty">No entries yet. Start with a departure.</p>
+    <div id="log-list"></div>
+  </div>
+
+  <div id="settings-screen" hidden>
+    <section>
+      <h2>Connect to your Sheet</h2>
+      <button type="button" id="scan" class="primary">Scan setup code</button>
+      <div id="scanner" hidden><video id="video" playsinline muted></video></div>
+      <p id="setup-note" role="status"></p>
+      <details><summary>Type it instead</summary>
+        <div class="field wide"><label for="set-url">Web app address</label><input id="set-url" type="url" autocapitalize="off" autocomplete="off"></div>
+        <div class="field wide"><label for="set-key">Key</label><input id="set-key" type="text" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+        <button type="button" id="connect" class="quiet full">Save and test</button>
+      </details>
+    </section>
+    <section>
+      <h2>Ship's time</h2>
+      <div class="field wide"><label for="set-offset">Offset from UTC</label><select id="set-offset"></select></div>
+      <p id="zone-note"></p>
+    </section>
+    <section>
+      <h2>Display</h2>
+      <div class="field check"><input id="set-night" type="checkbox"><label for="set-night">Red night display</label></div>
+    </section>
+    <p class="fine">Version 0.1.0</p>
+  </div>
+</main>
+
+<nav aria-label="Screens">
+  <button type="button" data-tab="departure">Departing</button>
+  <button type="button" data-tab="underway">Underway</button>
+  <button type="button" data-tab="arrival">Arrival</button>
+  <button type="button" data-tab="log">Log</button>
+  <button type="button" data-tab="settings">Settings</button>
+</nav>
+<div id="toast" role="status"></div>
+
+<script src="vendor/jsQR.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
